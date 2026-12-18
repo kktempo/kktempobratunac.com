@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KK Tempo — Članarine</title>
+<title>KK Tempo — Portal</title>
 
 <style>
 .status-krug {
@@ -440,6 +440,113 @@ main{
 }
 
 /* =========================
+   PORTAL SEKCIJE
+========================= */
+
+.portal-dugmad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.portal-dugme{
+    min-height:64px;
+    border:0;
+    border-radius:14px;
+    background:#fff;
+    color:#111827;
+    box-shadow:0 5px 20px rgba(15,23,42,.06);
+    font-size:15px;
+    font-weight:900;
+    transition:.2s ease;
+}
+
+.portal-dugme:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(15,23,42,.12);
+}
+
+.portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+.portal-sekcija{
+    display:none;
+    margin-top:20px;
+}
+
+.portal-sekcija.aktivna{
+    display:block;
+}
+
+.payment-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 8px;
+}
+
+.payment-table th{
+    text-align:left;
+    padding:10px 14px;
+    font-size:12px;
+    color:#7b8491;
+    text-transform:uppercase;
+}
+
+.payment-table td{
+    padding:14px;
+    background:#f8fafc;
+    font-size:14px;
+}
+
+.payment-table td:first-child{
+    border-radius:10px 0 0 10px;
+}
+
+.payment-table td:last-child{
+    border-radius:0 10px 10px 0;
+}
+
+.payment-ime{
+    font-weight:900;
+}
+
+.payment-month{
+    color:#7b8491;
+    font-size:12px;
+    font-weight:700;
+    margin-top:3px;
+}
+
+.payment-iznos{
+    color:#15803d;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+@media(max-width:700px){
+    .portal-dugmad{
+        grid-template-columns:1fr;
+    }
+
+    .portal-dugme{
+        min-height:56px;
+    }
+
+    .payment-table th,
+    .payment-table td{
+        padding:10px 8px;
+    }
+
+    .payment-table th:nth-child(3),
+    .payment-table td:nth-child(3){
+        display:none;
+    }
+}
+
+/* =========================
    OBAVEŠTENJA O DUGOVANJU
 ========================= */
 
@@ -620,10 +727,465 @@ main{
         width: 200px;
     }
 }
+
+
+/* =========================
+   TAMNI REŽIM
+========================= */
+
+.dark-toggle{
+    position:fixed;
+    top:20px;
+    right:82px;
+    z-index:10000;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:10px;
+    background:#ffffff;
+    color:#111827;
+    box-shadow:0 4px 15px rgba(0,0,0,.18);
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.dark-toggle:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+
+body.dark-mode{
+    background:#0f172a;
+    color:#f1f5f9;
+}
+
+body.dark-mode header{
+    background:#020617;
+}
+
+body.dark-mode .stat,
+body.dark-mode .panel,
+body.dark-mode .grafikon-box,
+body.dark-mode .portal-dugme{
+    background:#1e293b;
+    color:#f1f5f9;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+body.dark-mode .stat-label,
+body.dark-mode .table-title p,
+body.dark-mode .grafikon-opis,
+body.dark-mode .members-table th,
+body.dark-mode .payment-table th{
+    color:#94a3b8;
+}
+
+body.dark-mode .portal-dugme{
+    color:#f1f5f9;
+}
+
+body.dark-mode .portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .search input,
+body.dark-mode .month-select,
+body.dark-mode .filter-select,
+body.dark-mode .field input{
+    background:#0f172a;
+    color:#f1f5f9;
+    border-color:#475569;
+}
+
+body.dark-mode .members-table td,
+body.dark-mode .payment-table td{
+    background:#172033;
+    color:#f1f5f9;
+}
+
+body.dark-mode .members-table tbody tr.member-row:hover td{
+    background:#263449;
+}
+
+body.dark-mode .member-program{
+    color:#e2e8f0;
+}
+
+body.dark-mode .member-code,
+body.dark-mode .details-code{
+    color:#94a3b8;
+}
+
+body.dark-mode .modal{
+    background:#1e293b;
+    color:#f1f5f9;
+}
+
+body.dark-mode .modal-header{
+    border-bottom-color:#334155;
+}
+
+body.dark-mode .close{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .field label{
+    color:#e2e8f0;
+}
+
+body.dark-mode .detail-card{
+    background:#172033;
+    border-color:#334155;
+}
+
+body.dark-mode .detail-label{
+    color:#94a3b8;
+}
+
+body.dark-mode .history-row{
+    border-color:#334155;
+    background:#172033;
+}
+
+body.dark-mode .btn-cancel{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-dugme,
+body.dark-mode .glavni-meni-lista{
+    background:#1e293b;
+}
+
+body.dark-mode .glavni-meni-dugme span{
+    background:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka{
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka:hover{
+    background:#334155;
+    color:#f87171;
+}
+
+body.dark-mode .glavni-meni-stavka.aktivna{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .dugovanje-naslov{
+    background:#3b1218;
+    color:#fca5a5;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-clan{
+    background:#2a1519;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-ime{
+    color:#fca5a5;
+}
+
+body.dark-mode .dugovanje-detalji,
+body.dark-mode .dugovanje-meseci{
+    color:#fecaca;
+}
+
+body.dark-mode .dugovanja-nema{
+    background:#052e16;
+    color:#86efac;
+    border-color:#166534;
+}
+
+@media(max-width:600px){
+    .dark-toggle{
+        top:12px;
+        right:64px;
+        width:42px;
+        height:42px;
+    }
+}
+
 </style>
+
+<style id="tempo-redesign">
+:root{
+ --tempo-red:#c8102e;--tempo-red-dark:#a50d26;--tempo-navy:#101827;
+ --tempo-bg:#f3f5f8;--tempo-card:#fff;--tempo-text:#172033;
+ --tempo-muted:#778195;--tempo-border:#e7eaf0;--tempo-soft:#f7f8fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--tempo-bg);color:var(--tempo-text);line-height:1.45}
+header{background:linear-gradient(115deg,#101827 0%,#1b293e 72%,#7f1027 100%);padding:30px 20px 34px;border-bottom:4px solid var(--tempo-red)}
+.header-inner{width:min(1180px,94%);max-width:1180px}
+header h1{font-size:clamp(24px,3vw,34px);letter-spacing:.3px;font-weight:900}
+header p{color:#cbd5e1}
+main{width:min(1180px,94%);max-width:1180px;margin:22px auto 60px}
+.dashboard-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 17px}
+.dashboard-intro h2{font-size:22px;font-weight:900}
+.dashboard-intro p{color:var(--tempo-muted);font-size:13px;margin-top:3px}
+.quick-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:22px}
+.quick-action{border:1px solid var(--tempo-border);background:var(--tempo-card);color:var(--tempo-text);border-radius:14px;min-height:104px;padding:15px 12px;text-align:left;box-shadow:0 3px 12px rgba(15,23,42,.045);transition:.18s;display:flex;flex-direction:column;justify-content:space-between}
+.quick-action:hover{transform:translateY(-2px);border-color:#e6a0ad;box-shadow:0 8px 20px rgba(15,23,42,.09)}
+.quick-icon{font-size:23px;line-height:1}
+.quick-action strong{font-size:13px;line-height:1.25}
+.quick-action small{font-size:11px;color:var(--tempo-muted)}
+.quick-action.primary{background:var(--tempo-red);border-color:var(--tempo-red);color:#fff}
+.quick-action.primary small{color:#ffe0e5}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:19px}
+.stat,.panel,.grafikon-box{background:var(--tempo-card);border:1px solid var(--tempo-border);border-radius:15px;box-shadow:0 3px 14px rgba(15,23,42,.045)}
+.stat{padding:17px 19px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tempo-red)}
+.stat-label{font-size:11px;letter-spacing:.55px;color:var(--tempo-muted)}
+.stat-value{font-size:25px;margin-top:5px}
+.panel{padding:20px}
+.controls{grid-template-columns:minmax(200px,1fr) 165px 165px auto;gap:9px;margin-bottom:19px}
+.search input,.month-select,.filter-select,.field input{border:1px solid var(--tempo-border);border-radius:9px;background:#fff;color:var(--tempo-text)}
+.btn-dodaj-clana,.btn-danger{background:var(--tempo-red)}
+.btn-dodaj-clana:hover,.btn-danger:hover{background:var(--tempo-red-dark)}
+.table-title h2{font-size:19px}
+.table-title p{color:var(--tempo-muted)}
+.members-table,.payment-table{border-spacing:0 6px}
+.members-table th,.payment-table th{font-size:10px;letter-spacing:.6px;color:var(--tempo-muted)}
+.members-table td,.payment-table td{background:var(--tempo-soft)}
+.members-table tbody tr.member-row:hover td{background:#f0f2f7}
+.avatar{background:var(--tempo-red)}
+.member-name{font-size:14px}
+.member-program{font-size:13px}
+.portal-dugmad{display:none}
+.portal-sekcija{margin-top:0}
+.grafikoni-sekcija{margin-top:0;gap:13px}
+.grafikon-box{padding:20px}
+.grafikon-box h3{font-size:17px}
+.glavni-meni{top:24px;right:3%;position:absolute}
+.glavni-meni-dugme{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.glavni-meni-dugme span{background:#fff}
+.glavni-meni-lista{top:54px}
+.dark-toggle{top:24px;right:calc(3% + 58px);background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.modal{border-radius:16px}
+.modal-header{position:sticky;top:0;background:inherit;z-index:2}
+.btn{border-radius:9px}
+.history-row{background:var(--tempo-soft)}
+.empty{border-radius:12px}
+@media(max-width:900px){
+ .quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .controls{grid-template-columns:1fr 1fr}
+ .controls .search{grid-column:1/-1}
+}
+@media(max-width:600px){
+ header{padding:25px 15px 27px}
+ .header-inner{width:96%;padding-right:92px}
+ header h1{font-size:21px}
+ main{width:94%;margin-top:17px}
+ .dashboard-intro{display:block}
+ .dashboard-intro h2{font-size:19px}
+ .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-action{min-height:92px;padding:12px}
+ .quick-action strong{font-size:12px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:14px}
+ .stat:last-child{grid-column:1/-1}
+ .stat-value{font-size:21px}
+ .panel{padding:13px}
+ .controls{grid-template-columns:1fr}
+ .controls .search{grid-column:auto}
+ .grafikon-box{padding:15px}
+ .glavni-meni{top:13px;right:12px}
+ .dark-toggle{top:13px;right:64px;width:42px;height:42px}
+}
+body.dark-mode{
+ --tempo-bg:#0b1220;--tempo-card:#151f30;--tempo-text:#edf2f8;
+ --tempo-muted:#9aa8bb;--tempo-border:#29364a;--tempo-soft:#101a2a;
+ background:var(--tempo-bg);color:var(--tempo-text)
+}
+body.dark-mode .stat,body.dark-mode .panel,body.dark-mode .grafikon-box,
+body.dark-mode .quick-action{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .quick-action.primary{background:var(--tempo-red);border-color:var(--tempo-red);color:#fff}
+body.dark-mode .quick-action small{color:var(--tempo-muted)}
+body.dark-mode .members-table td,body.dark-mode .payment-table td{background:var(--tempo-soft);color:var(--tempo-text)}
+body.dark-mode .members-table tbody tr.member-row:hover td{background:#263449}
+body.dark-mode .search input,body.dark-mode .month-select,body.dark-mode .filter-select,
+body.dark-mode .field input{background:#0d1727;color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .history-row{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .detail-card{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .modal{background:var(--tempo-card);color:var(--tempo-text)}
+body.dark-mode .modal-header{border-color:var(--tempo-border)}
+body.dark-mode .field label{color:var(--tempo-text)}
+body.dark-mode .glavni-meni-lista{background:var(--tempo-card)}
+body.dark-mode .glavni-meni-stavka{color:var(--tempo-text)}
+body.dark-mode .glavni-meni-stavka:hover{background:#263449}
+body.dark-mode .close{background:#29364a;color:#fff}
+@media print{
+ .quick-actions,.dashboard-intro,.glavni-meni,.dark-toggle{display:none!important}
+ body{background:#fff!important;color:#000!important}
+}
+
+/* ČETIRI KVADRATNE PREČICE NA POČETNOJ STRANI */
+.quick-actions{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin:22px 0 25px;
+}
+.quick-action{
+    aspect-ratio:1 / 1;
+    min-height:0;
+    width:100%;
+    padding:22px 16px;
+    border:1px solid var(--tempo-border);
+    border-radius:20px;
+    background:var(--tempo-card);
+    color:var(--tempo-text);
+    box-shadow:0 8px 24px rgba(15,23,42,.07);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.quick-action:hover{
+    transform:translateY(-5px);
+    border-color:#c8102e;
+    box-shadow:0 14px 30px rgba(15,23,42,.13);
+}
+.quick-icon{
+    width:72px;
+    height:72px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff0f2;
+    font-size:36px;
+    line-height:1;
+}
+.quick-action strong{
+    font-size:15px;
+    line-height:1.3;
+    font-weight:900;
+}
+.quick-action small{
+    color:var(--tempo-muted);
+    font-size:12px;
+    line-height:1.35;
+}
+.tempo-home-button{
+    margin:0 0 16px;
+    padding:11px 16px;
+    border:0;
+    border-radius:10px;
+    background:#c8102e;
+    color:#fff;
+    font-weight:900;
+    cursor:pointer;
+}
+.portal-sekcija{display:none}
+.portal-sekcija.aktivna{display:block}
+body.dark-mode .quick-icon{background:#3a202b}
+@media(max-width:850px){
+    .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+}
+@media(max-width:480px){
+    .quick-actions{gap:10px}
+    .quick-action{padding:13px 9px;border-radius:15px;gap:10px}
+    .quick-icon{width:58px;height:58px;border-radius:17px;font-size:29px}
+    .quick-action strong{font-size:12px}
+    .quick-action small{font-size:10px}
+}
+
+
+/* ===== NOVA POČETNA KONTROLNA TABLA ===== */
+.dashboard-intro{margin-bottom:14px}
+.dashboard-intro h2{font-size:22px;font-weight:900}
+.mini-dashboard{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 16px
+}
+.mini-stat{
+ min-width:0;min-height:112px;padding:12px 13px;border:1px solid var(--tempo-border);
+ border-radius:13px;background:var(--tempo-card);box-shadow:0 3px 12px rgba(15,23,42,.045);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px
+}
+.mini-stat-icon{font-size:17px;line-height:1}
+.mini-stat-label{font-size:10px;line-height:1.25;font-weight:800;letter-spacing:.25px;color:var(--tempo-muted);text-transform:uppercase}
+.mini-stat strong{font-size:clamp(17px,2vw,23px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.mini-stat small{font-size:9px;line-height:1.25;color:var(--tempo-muted)}
+.home-search-panel,.home-list-card{
+ background:var(--tempo-card);border:1px solid var(--tempo-border);border-radius:15px;
+ padding:16px;box-shadow:0 3px 14px rgba(15,23,42,.045)
+}
+.home-search-panel{margin-bottom:14px;position:relative;z-index:5}
+.home-search-panel>label{display:block;font-size:11px;font-weight:900;letter-spacing:.5px;margin-bottom:8px}
+.home-search-wrap{height:46px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--tempo-border);border-radius:10px;background:var(--tempo-soft)}
+.home-search-wrap>span{font-size:24px;color:var(--tempo-muted)}
+.home-search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tempo-text);font-size:14px}
+.home-search-wrap button{border:0;background:transparent;color:var(--tempo-muted);font-size:23px}
+.home-search-hint{font-size:11px;color:var(--tempo-muted);margin-top:7px}
+.home-search-results{display:grid;gap:5px;margin-top:7px}
+.home-search-result{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--tempo-border);border-radius:10px;background:var(--tempo-card);color:var(--tempo-text);text-align:left}
+.home-search-result:hover,.roster-member:hover{border-color:#c8102e;background:var(--tempo-soft)}
+.search-result-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#c8102e;color:white;font-size:11px;font-weight:900}
+.search-result-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.search-result-main strong{font-size:13px}
+.search-result-main small{font-size:10px;color:var(--tempo-muted)}
+.search-result-status{font-size:9px;font-weight:900;white-space:nowrap}
+.search-result-status.is-paid{color:#16a34a}.search-result-status.is-unpaid{color:#dc2626}.search-result-status.is-pause{color:#b77900}
+.search-no-results,.home-empty{padding:13px;color:var(--tempo-muted);font-size:12px;text-align:center}
+.home-lists-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-bottom:15px}
+.home-section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.home-section-heading h3{font-size:16px;font-weight:900}
+.home-section-heading p{font-size:10px;color:var(--tempo-muted);margin-top:2px}
+.home-count{padding:5px 8px;border-radius:20px;background:var(--tempo-soft);color:var(--tempo-muted);font-size:10px;font-weight:800;white-space:nowrap}
+.home-groups-list{display:grid;gap:9px}
+.group-block{border:1px solid var(--tempo-border);border-radius:11px;overflow:hidden}
+.group-block-title{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--tempo-soft);font-size:12px}
+.group-block-title span{font-size:10px;color:var(--tempo-muted)}
+.group-block ol,.competition-roster{list-style:none;margin:0;padding:4px 8px}
+.group-block li,.competition-roster li{margin:0}
+.roster-member{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--tempo-text);text-align:left}
+.roster-member span{font-size:11px;font-weight:700}.roster-member .roster-number{width:20px;flex:0 0 20px;color:var(--tempo-muted);font-size:10px}.roster-member .roster-name{flex:1}
+.roster-member small{font-size:9px;color:var(--tempo-muted);white-space:nowrap}
+.competition-card{border-top:3px solid var(--tempo-red)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+.home-shortcuts .quick-action{aspect-ratio:1/1;min-height:0;padding:13px 9px;border-radius:13px;gap:7px;align-items:center;justify-content:center;text-align:center}
+.home-shortcuts .quick-icon{width:42px;height:42px;border-radius:12px;font-size:22px}
+.home-shortcuts .quick-action strong{font-size:10px;line-height:1.25}
+.legacy-stats{display:none}
+#dugovanjaObavestenja{margin-top:12px}
+body.dark-mode .mini-stat,body.dark-mode .home-search-panel,body.dark-mode .home-list-card{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .home-search-wrap{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .home-search-wrap input{color:var(--tempo-text)}
+body.dark-mode .home-search-result{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--tempo-soft)}
+@media(max-width:950px){.mini-dashboard{grid-template-columns:repeat(3,minmax(0,1fr))}.home-lists-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .mini-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mini-stat{min-height:100px;padding:10px}
+ .mini-stat strong{font-size:19px}
+ .home-search-panel,.home-list-card{padding:12px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .home-shortcuts .quick-action{padding:10px 7px}
+ .search-result-status{font-size:8px}
+}
+
+</style>
+
 </head>
 
 <body>
+
+<button class="dark-toggle" id="darkModeButton" type="button" aria-label="Tamni režim" title="Tamni režim">🌙</button>
+
 <div class="glavni-meni" id="glavniMeni">
 
     <button
@@ -679,133 +1241,193 @@ main{
 <header>
     <div class="header-inner">
         <div>
-            <h1>KK TEMPO — ČLANARINE</h1>
-            <p>Pregled i evidencija članarina</p>
+            <h1>KK TEMPO — PORTAL</h1>
         </div>
     </div>
 </header>
 
 <main>
 
-    <section class="stats">
-        <div class="stat">
-            <div class="stat-label">Ukupno članova</div>
-            <div class="stat-value" id="statMembers">0</div>
+    <div id="tempoHomeDashboard" class="tempo-home-dashboard">
+        <section class="dashboard-intro">
+            <div>
+                <h2>Pregled kluba</h2>
+                <p>Brzi pregled članstva, naplate i prisustva — KK Tempo Bratunac</p>
+            </div>
+        </section>
+
+        <section class="mini-dashboard" aria-label="Pokazatelji kluba">
+            <div class="mini-stat"><span class="mini-stat-icon">👥</span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">🏀</span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
+            <div class="mini-stat"><span class="mini-stat-icon">📋</span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">✅</span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">⚠️</span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
+        </section>
+
+        <section class="home-search-panel">
+            <label for="homeMemberSearch">PRETRAGA ČLANOVA</label>
+            <div class="home-search-wrap">
+                <span>⌕</span>
+                <input id="homeMemberSearch" type="search" autocomplete="off"
+                    placeholder="Pretraga po imenu, prezimenu, grupi ili šifri">
+                <button id="clearHomeSearch" type="button" aria-label="Obriši pretragu">×</button>
+            </div>
+            <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
+            <p class="home-search-hint">Izaberi člana iz rezultata da otvoriš njegove podatke, status članarine i dugovanje.</p>
+        </section>
+
+        <section class="home-lists-grid">
+            <div class="home-list-card">
+                <div class="home-section-heading"><div><h3>Grupe</h3><p>Članovi raspoređeni po grupama</p></div><span id="homeGroupCount" class="home-count">0 grupa</span></div>
+                <div id="homeGroupsList" class="home-groups-list"></div>
+            </div>
+            <div class="home-list-card competition-card">
+                <div class="home-section-heading"><div><h3>Takmičenja</h3><p>Takmičarska grupa</p></div><span id="homeCompetitionCount" class="home-count">0 članova</span></div>
+                <div id="homeCompetitionList" class="home-groups-list"></div>
+            </div>
+        </section>
+
+        <section class="home-shortcuts" aria-label="Prečice portala">
+            <button class="quick-action" id="shortcutMembers" type="button"><span class="quick-icon">👥</span><strong>ČLANOVI</strong></button>
+            <button class="quick-action" id="shortcutPayments" type="button"><span class="quick-icon">🧾</span><strong>POSLEDNJIH 10 UPLATA</strong></button>
+            <a class="quick-action" href="evidencija.html" style="text-decoration:none"><span class="quick-icon">📝</span><strong>EVIDENCIJA TRENINGA</strong></a>
+            <a class="quick-action" href="finansije.html" style="text-decoration:none"><span class="quick-icon">📈</span><strong>FINANSIJE</strong></a>
+        </section>
+
+        <div class="legacy-stats" aria-hidden="true">
+            <span id="statMembers">0</span><span id="statPaid">0 KM</span><span id="statDebt">0 KM</span>
         </div>
-        <div class="stat">
-            <div class="stat-label">Naplaćeno ovog meseca</div>
-            <div class="stat-value" id="statPaid">0 KM</div>
-        </div>
-<div class="stat">
-    <div class="stat-label">Ukupan dug</div>
-    <div class="stat-value" id="statDebt">0 KM</div>
-
-    <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
-</div>
-
-    </section>
-<section class="panel" style="margin-top:20px;">
-
-    <div class="table-title">
-
-        <h2>Poslednjih 10 uplata</h2>
-
-        <p>
-            Najnovije evidentirane uplate članova
-        </p>
-
+        <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
     </div>
 
-    <div id="paymentHistoryList"></div>
 
-</section>
+    <button type="button" id="tempoHomeButton" class="tempo-home-button" style="display:none">
+        ← POČETNA STRANA
+    </button>
 
-        <p>
-            Najnovije evidentirane uplate članova
-        </p>
+    <!-- =========================
+         GLAVNA DUGMAD PORTALA
+    ========================== -->
 
+    <div class="portal-dugmad">
+        <button class="portal-dugme aktivno" id="portalMembersButton" type="button">
+            👥 ČLANOVI
+        </button>
+
+        <button class="portal-dugme" id="portalPaymentsButton" type="button">
+            💳 POSLEDNJE UPLATE
+        </button>
+
+        <button class="portal-dugme" id="portalStatsButton" type="button">
+            📊 STATISTIKA
+        </button>
     </div>
 
-    <div id="paymentHistoryList"></div>
+    <!-- =========================
+         ČLANOVI
+    ========================== -->
 
-</section>
-        <div class="controls">
+    <section class="portal-sekcija" id="portalMembersSection">
+        <div class="panel">
 
-            <div class="search">
-                <input id="search"
-                       type="text"
-                       placeholder="Pretraži člana po imenu ili šifri...">
+            <div class="controls">
+
+                <div class="search">
+                    <input id="search"
+                           type="text"
+                           placeholder="Pretraga po imenu, prezimenu, grupi ili šifri">
+                </div>
+
+                <select id="monthSelect" class="month-select"></select>
+
+                <select id="filterSelect" class="filter-select">
+                    <option value="all">Svi članovi</option>
+                    <option value="paid">Plaćeno</option>
+                    <option value="unpaid">Nije plaćeno</option>
+                    <option value="pause">Pauza</option>
+                </select>
+
+                <button class="btn-dodaj-clana" id="addMemberButton">
+                    ＋ DODAJ NOVOG ČLANA
+                </button>
+
             </div>
 
-            <select id="monthSelect" class="month-select"></select>
+            <div class="table-title">
+                <h2>Spisak članova</h2>
+                <p>Klikni na člana da otvoriš detalje</p>
+            </div>
 
-            <select id="filterSelect" class="filter-select">
-                <option value="all">Svi članovi</option>
-                <option value="paid">Plaćeno</option>
-                <option value="unpaid">Nije plaćeno</option>
-                <option value="pause">Pauza</option>
-            </select>
-
-            <button class="btn-dodaj-clana" id="addMemberButton">
-                ＋ DODAJ NOVOG ČLANA
-            </button>
+            <div class="table-wrapper">
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th>IME I PREZIME</th>
+                            <th>GRUPA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable"></tbody>
+                </table>
+            </div>
 
         </div>
-
-        <div class="table-title">
-            <h2>Spisak članova</h2>
-            <p>Klikni na člana da otvoriš detalje</p>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="members-table">
-                <thead>
-                    <tr>
-                        <th>IME I PREZIME</th>
-                        <th>GRUPA</th>
-                    </tr>
-                </thead>
-                <tbody id="memberTable"></tbody>
-            </table>
-        </div>
-
     </section>
 
     <!-- =========================
-         GRAFIKONI STATISTIKE
+         POSLEDNJE UPLATE
     ========================== -->
 
-    <section class="grafikoni-sekcija">
-
-        <div class="grafikon-box">
-
-            <h3>Naplata ovog meseca</h3>
-
-            <div class="grafikon-opis">
-                Pregled plaćenih, neplaćenih i članova na pauzi
+    <section class="portal-sekcija" id="portalPaymentsSection">
+        <div class="panel">
+            <div class="table-title">
+                <h2>Poslednjih 10 uplata</h2>
+                <p>Najnovije evidentirane uplate članova</p>
             </div>
 
-            <div class="grafikon">
-                <canvas id="grafikonOvajMesec"></canvas>
+            <div class="table-wrapper">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>ČLAN</th>
+                            <th>MESEC</th>
+                            <th>DATUM I VREME</th>
+                            <th>IZNOS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistoryList"></tbody>
+                </table>
             </div>
-
         </div>
+    </section>
 
+    <!-- =========================
+         STATISTIKA
+    ========================== -->
 
-        <div class="grafikon-box">
+    <section class="portal-sekcija" id="portalStatsSection">
+        <section class="grafikoni-sekcija">
 
-            <h3>Pregled naplate po mesecima</h3>
-
-            <div class="grafikon-opis">
-                Ukupno naplaćeno po mesecima
+            <div class="grafikon-box">
+                <h3>Naplata ovog meseca</h3>
+                <div class="grafikon-opis">
+                    Pregled plaćenih, neplaćenih i članova na pauzi
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonOvajMesec"></canvas>
+                </div>
             </div>
 
-            <div class="grafikon">
-                <canvas id="grafikonPoMesecima"></canvas>
+            <div class="grafikon-box">
+                <h3>Pregled naplate po mesecima</h3>
+                <div class="grafikon-opis">
+                    Ukupno naplaćeno po mesecima
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonPoMesecima"></canvas>
+                </div>
             </div>
 
-        </div>
-
+        </section>
     </section>
 
 </main>
@@ -1373,33 +1995,129 @@ function getStatusClass(status){
     return "status-unpaid";
 }
 
-function renderStats(){
-    const month = document.getElementById("monthSelect").value;
+function getCurrentMonthKey(){
+    const danas = new Date();
+    return danas.getFullYear() + "-" +
+        String(danas.getMonth() + 1).padStart(2, "0");
+}
 
+function renderStats(){
+    const month = getCurrentMonthKey();
     let paid = 0;
     let debt = 0;
+    let receivables = 0;
 
     Object.values(members).forEach(member => {
-
+        const price = Number(member.price) || 0;
+        receivables += price;
         debt += getTotalDebt(member);
-
         const record = getMonthStatus(member, month);
+        if(record.status === "paid") paid += price;
+    });
 
-        if(record.status === "paid"){
-            paid += Number(member.price) || 0;
+    const totalMembers = Object.keys(members).length;
+    document.getElementById("statMembers").textContent = totalMembers;
+    document.getElementById("statPaid").textContent = formatMoney(paid);
+    document.getElementById("statDebt").textContent = formatMoney(debt);
+
+    const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if(el) el.textContent = value;
+    };
+    setText("homeMemberCount", totalMembers);
+    setText("homeReceivables", formatMoney(receivables));
+    setText("homeCollected", formatMoney(paid));
+    setText("homeDebt", formatMoney(debt));
+
+    renderHomeAttendance();
+    renderHomeGroups();
+    renderObavestenjaDugovanja();
+}
+
+function renderHomeAttendance(){
+    const month = getCurrentMonthKey();
+    let archive = [];
+    try {
+        archive = JSON.parse(localStorage.getItem("listaEvidencija") || "[]");
+        if(!Array.isArray(archive)) archive = [];
+    } catch(error) {
+        archive = [];
+    }
+
+    let present = 0;
+    let absent = 0;
+    const monthGroups = new Set();
+    archive.forEach(item => {
+        if(!item || !item.datum || !String(item.datum).startsWith(month)) return;
+        monthGroups.add(item.grupa);
+        const key = "evidencija_" + item.grupa + "_" + item.datum;
+        try {
+            const attendance = JSON.parse(localStorage.getItem(key) || "null");
+            if(!attendance || typeof attendance !== "object") return;
+            Object.values(attendance).forEach(status => {
+                if(status === "Prisutan") present++;
+                else if(status === "Nije prisutan") absent++;
+            });
+        } catch(error) {}
+    });
+
+    const total = present + absent;
+    const percentage = total ? Math.round((present / total) * 100) : 0;
+    const value = document.getElementById("homeAttendance");
+    const meta = document.getElementById("homeAttendanceMeta");
+    if(value) value.textContent = percentage + "%";
+    if(meta) meta.textContent = total
+        ? present + " dolazaka od " + total + " evidentiranih dolazaka/izostanaka • " + monthGroups.size + " grupe"
+        : "Nema evidentiranih treninga ovog meseca";
+}
+
+function isCompetitionProgram(program){
+    return /takmi[cč]arsk|takmi[cč]ari|competition|competitive/i.test(String(program || ""));
+}
+
+function renderHomeGroups(){
+    const regular = {};
+    const competition = [];
+
+    Object.entries(members).forEach(([id, member]) => {
+        const program = String(member.program || "Neraspoređeni").trim() || "Neraspoređeni";
+        const item = {id, member};
+        if(isCompetitionProgram(program)) competition.push(item);
+        else {
+            if(!regular[program]) regular[program] = [];
+            regular[program].push(item);
         }
     });
 
-    document.getElementById("statMembers").textContent =
-        Object.keys(members).length;
+    const groupNames = Object.keys(regular).sort((a,b) => a.localeCompare(b, "sr"));
+    const groupsContainer = document.getElementById("homeGroupsList");
+    const compContainer = document.getElementById("homeCompetitionList");
+    const groupCount = document.getElementById("homeGroupCount");
+    const compCount = document.getElementById("homeCompetitionCount");
 
-    document.getElementById("statPaid").textContent =
-        formatMoney(paid);
+    if(groupCount) groupCount.textContent = groupNames.length + (groupNames.length === 1 ? " grupa" : " grupe");
+    if(compCount) compCount.textContent = competition.length + " članova";
 
-    document.getElementById("statDebt").textContent =
-        formatMoney(debt);
+    if(groupsContainer){
+        groupsContainer.innerHTML = groupNames.length ? groupNames.map(group => {
+            const list = regular[group].sort((a,b) =>
+                String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
+            );
+            return `<div class="group-block">
+                <div class="group-block-title"><strong>${escapeHTML(group)}</strong><span>${list.length} članova</span></div>
+                <ol>${list.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>
+            </div>`;
+        }).join("") : `<div class="home-empty">Još nema unetih grupa ili članova.</div>`;
+    }
 
-renderObavestenjaDugovanja();
+    if(compContainer){
+        const sorted = competition.sort((a,b) =>
+            String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
+        );
+        compContainer.innerHTML = sorted.length
+            ? `<ol class="competition-roster">${sorted.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>`
+            : `<div class="home-empty">Nema članova označenih kao takmičarska grupa. Unesi „Takmičarska grupa“ u polje grupe kod članova.</div>`;
+    }
 }
 
 function renderObavestenjaDugovanja(){
@@ -1583,8 +2301,7 @@ let grafikonPoMesecima = null;
 
 function renderGrafikonOvajMesec(){
 
-    const month =
-        document.getElementById("monthSelect").value;
+    const month = getCurrentMonthKey();
 
     let placeno = 0;
     let nijePlaceno = 0;
@@ -1917,7 +2634,6 @@ function renderTable(){
             </tr>
         `;
            renderStats();
-    renderGrafikone();
 }
 
     list.forEach(([id, member]) => {
@@ -1981,7 +2697,6 @@ function renderTable(){
     });
 
     renderStats();
-    renderGrafikone();
 }
 
 function openModal(id){
@@ -3179,6 +3894,65 @@ function uppercaseInput(id){
 uppercaseInput("newMemberName");
 uppercaseInput("newMemberProgram");
 
+/* PRETRAGA NA POČETNOJ STRANI — PREDLOZI ČLANOVA */
+function normalizeSearchText(value){
+    return String(value || "").toLocaleLowerCase("sr").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function renderHomeSearch(){
+    const input = document.getElementById("homeMemberSearch");
+    const results = document.getElementById("homeSearchResults");
+    if(!input || !results) return;
+    const query = normalizeSearchText(input.value.trim());
+    results.innerHTML = "";
+    if(query.length < 2) return;
+
+    const matches = Object.entries(members).filter(([id, member]) => {
+        const haystack = normalizeSearchText([
+            member.name, member.program, id
+        ].join(" "));
+        return haystack.includes(query);
+    }).sort((a,b) =>
+        String(a[1].name || "").localeCompare(String(b[1].name || ""), "sr")
+    ).slice(0,12);
+
+    if(!matches.length){
+        results.innerHTML = `<div class="search-no-results">Nije pronađen član.</div>`;
+        return;
+    }
+
+    results.innerHTML = matches.map(([id, member]) => {
+        const status = getMonthStatus(member, getCurrentMonthKey()).status;
+        const statusText = status === "paid" ? "PLAĆENO" : status === "pause" ? "PAUZA" : "NIJE PLAĆENO";
+        return `<button type="button" class="home-search-result" data-member-id="${escapeHTML(id)}">
+            <span class="search-result-avatar">${escapeHTML(getInitials(member.name))}</span>
+            <span class="search-result-main"><strong>${escapeHTML(member.name || "-")}</strong><small>${escapeHTML(member.program || "Bez grupe")} • Šifra: ${escapeHTML(id)}</small></span>
+            <span class="search-result-status ${status === "paid" ? "is-paid" : status === "pause" ? "is-pause" : "is-unpaid"}">${statusText}</span>
+        </button>`;
+    }).join("");
+}
+
+document.getElementById("homeMemberSearch").addEventListener("input", renderHomeSearch);
+document.getElementById("clearHomeSearch").addEventListener("click", function(){
+    document.getElementById("homeMemberSearch").value = "";
+    document.getElementById("homeSearchResults").innerHTML = "";
+    document.getElementById("homeMemberSearch").focus();
+});
+document.getElementById("homeSearchResults").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(!button) return;
+    openMemberDetails(button.dataset.memberId);
+    document.getElementById("homeSearchResults").innerHTML = "";
+});
+document.getElementById("homeGroupsList").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(button) openMemberDetails(button.dataset.memberId);
+});
+document.getElementById("homeCompetitionList").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(button) openMemberDetails(button.dataset.memberId);
+});
+
 /* START */
 loadData();
 
@@ -3323,150 +4097,196 @@ document.addEventListener("click", function(event) {
 
 function renderPaymentHistory(){
 
-    const container =
-        document.getElementById(
-            "paymentHistoryList"
-        );
+    const container = document.getElementById("paymentHistoryList");
 
     if(!container) return;
 
-
     if(paymentHistory.length === 0){
-
         container.innerHTML = `
-
-            <div style="
-                padding:20px;
-                text-align:center;
-                color:#7b8491;
-                font-weight:700;
-            ">
-
-                Nema evidentiranih uplata.
-
-            </div>
-
+            <tr>
+                <td colspan="4">
+                    <div class="empty">
+                        <div class="empty-icon">💳</div>
+                        <div>Nema evidentiranih uplata.</div>
+                    </div>
+                </td>
+            </tr>
         `;
-
         return;
     }
 
+    container.innerHTML = paymentHistory.slice(0,10).map(payment => {
 
-    container.innerHTML =
-        paymentHistory.map((payment, index) => {
+        const datum = new Date(payment.date);
 
-            const datum =
-                new Date(payment.date);
+        const datumTekst = datum.toLocaleDateString("sr-Latn-RS");
 
+        const vremeTekst = datum.toLocaleTimeString("sr-Latn-RS", {
+            hour:"2-digit",
+            minute:"2-digit"
+        });
 
-            const datumTekst =
-                datum.toLocaleDateString(
-                    "sr-Latn-RS"
-                );
-
-
-            const vremeTekst =
-                datum.toLocaleTimeString(
-                    "sr-Latn-RS",
-                    {
-                        hour:"2-digit",
-                        minute:"2-digit"
-                    }
-                );
-
-
-            return `
-
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:15px;
-                    padding:14px 5px;
-                    border-bottom:1px solid #e5e7eb;
-                ">
-
-                    <div style="
-                        display:flex;
-                        align-items:center;
-                        gap:12px;
-                    ">
-
-                        <div style="
-                            width:32px;
-                            height:32px;
-                            min-width:32px;
-                            border-radius:50%;
-                            background:#15803d;
-                            color:white;
-                            display:flex;
-                            align-items:center;
-                            justify-content:center;
-                            font-weight:900;
-                        ">
-
-                            ${index + 1}
-
-                        </div>
-
-
-                        <div>
-
-                            <div style="
-                                font-size:15px;
-                                font-weight:900;
-                            ">
-
-                                ${escapeHTML(
-                                    payment.name
-                                )}
-
-                            </div>
-
-
-                            <div style="
-                                margin-top:4px;
-                                font-size:12px;
-                                color:#7b8491;
-                                font-weight:700;
-                            ">
-
-                                ${escapeHTML(
-                                    monthLabel(
-                                        payment.month
-                                    )
-                                )}
-
-                                • ${datumTekst}
-
-                                u ${vremeTekst}
-
-                            </div>
-
-                        </div>
-
+        return `
+            <tr>
+                <td>
+                    <div class="payment-ime">
+                        ${escapeHTML(payment.name || "-")}
                     </div>
+                </td>
 
-
-                    <div style="
-                        font-size:15px;
-                        font-weight:900;
-                        white-space:nowrap;
-                        color:#15803d;
-                    ">
-
-                        ${formatMoney(
-                            payment.amount
-                        )}
-
+                <td>
+                    <div class="payment-month">
+                        ${escapeHTML(monthLabel(payment.month))}
                     </div>
+                </td>
 
-                </div>
+                <td>
+                    ${datumTekst} ${vremeTekst}
+                </td>
 
-            `;
+                <td>
+                    <div class="payment-iznos">
+                        ${formatMoney(payment.amount)}
+                    </div>
+                </td>
+            </tr>
+        `;
 
-        }).join("");
+    }).join("");
 }
+
+/* =========================
+   PREBACIVANJE SEKCIJA PORTALA
+========================= */
+
+const portalMembersButton =
+    document.getElementById("portalMembersButton");
+
+const portalPaymentsButton =
+    document.getElementById("portalPaymentsButton");
+
+const portalStatsButton =
+    document.getElementById("portalStatsButton");
+
+const portalMembersSection =
+    document.getElementById("portalMembersSection");
+
+const portalPaymentsSection =
+    document.getElementById("portalPaymentsSection");
+
+const portalStatsSection =
+    document.getElementById("portalStatsSection");
+
+function otvoriPortalSekciju(sekcija){
+
+    const homeDashboard = document.getElementById("tempoHomeDashboard");
+    const homeButton = document.getElementById("tempoHomeButton");
+    if(homeDashboard) homeDashboard.style.display = "none";
+    if(homeButton) homeButton.style.display = "inline-flex";
+
+    [
+        portalMembersSection,
+        portalPaymentsSection,
+        portalStatsSection
+    ].forEach(section => {
+        section.classList.remove("aktivna");
+    });
+
+    [
+        portalMembersButton,
+        portalPaymentsButton,
+        portalStatsButton
+    ].forEach(button => {
+        button.classList.remove("aktivno");
+    });
+
+    if(sekcija === "clanovi"){
+        portalMembersSection.classList.add("aktivna");
+        portalMembersButton.classList.add("aktivno");
+    }
+
+    if(sekcija === "uplate"){
+        portalPaymentsSection.classList.add("aktivna");
+        portalPaymentsButton.classList.add("aktivno");
+        renderPaymentHistory();
+    }
+
+    if(sekcija === "statistika"){
+        portalStatsSection.classList.add("aktivna");
+        portalStatsButton.classList.add("aktivno");
+
+        setTimeout(function(){
+            renderGrafikone();
+        }, 50);
+    }
+}
+
+portalMembersButton.addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+});
+
+portalPaymentsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+});
+
+portalStatsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("statistika");
+});
+
+
+/* PREČICE POČETNE STRANE */
+document.getElementById("shortcutMembers").addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+    document.getElementById("portalMembersSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("shortcutPayments").addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+    document.getElementById("portalPaymentsSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("tempoHomeButton").addEventListener("click", function(){
+    document.querySelectorAll(".portal-sekcija").forEach(section => section.classList.remove("aktivna"));
+    document.getElementById("tempoHomeDashboard").style.display = "";
+    this.style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
+});
+
+
+
+/* =========================
+   TAMNI REŽIM
+========================= */
+
+(function initDarkMode(){
+
+    const button = document.getElementById("darkModeButton");
+    const savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE");
+
+    if(savedMode === "on"){
+        document.body.classList.add("dark-mode");
+        if(button) button.textContent = "☀️";
+    }
+
+    if(button){
+        button.addEventListener("click", function(){
+
+            document.body.classList.toggle("dark-mode");
+
+            const active =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "KK_TEMPO_DARK_MODE",
+                active ? "on" : "off"
+            );
+
+            button.textContent = active ? "☀️" : "🌙";
+            button.title = active ? "Svetli režim" : "Tamni režim";
+        });
+    }
+
+})();
 
 </script>
 
